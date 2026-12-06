@@ -23,11 +23,13 @@
 # Each export is checked: it fails if nothing was drawn or the mesh is not
 # manifold. Every target is attempted; the exit status is 1 if any failed.
 #
-# Sublime Text: .config/sublime-text/Packages/User/scadmake.sublime-build
-# {
-# 	"shell_cmd": "/home/duck/OpenSCAD/lib/ds/scadmake.sh \"$file\"",
-# 	"selector": "source.OpenScad"
-# }
+# Sublime Text: paste the line between the SUBLIME_INSTALL markers into a
+# terminal to (re)write the build command. It is held in a here-document
+# that is never run, so it has no leading "#" to trip over when copied.
+: <<'SUBLIME_INSTALL'
+printf '{\n\t"shell_cmd": "%s \\"$file\\"",\n\t"selector": "source.OpenScad"\n}\n' "$HOME/OpenSCAD/lib/ds/scadmake.sh" > ~/.config/sublime-text/Packages/User/scadmake.sublime-build
+SUBLIME_INSTALL
+
 set -e -u -o pipefail
 shopt -s nullglob
 
@@ -78,7 +80,7 @@ trap 'rm -f "$log"' EXIT
 failed=()
 for target in "${targets[@]}"; do
 	oname_full="$export_dir/${scad_basename}_$target.stl"
-	args=(-o "$oname_full" --summary geometry -Dtarget="\"$target\"" -DEXPORTING=1)
+	args=(-o "$oname_full" --export-format binstl --summary geometry -Dtarget="\"$target\"" -DEXPORTING=1)
 	ok=1
 
 	if grep -q -P "target\s*==\s*\"$target\"|\"$target\"\s*==\s*target" "$scad_fname"; then
