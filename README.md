@@ -41,6 +41,9 @@ Post with a rounded top:
 
 Knurled cylinder. `d` is the little diameter (and usually the one to use), but if you need to fit this in a hole or something, `od` is the actual outer diameter.
 
+NOTE: these preview as cylinders and only become knurled during a render. If you want the preview to be knurled, call the module with a leading underscore e.g. `_simple_knurl`
+
+
 `simple_knurl(d=undef, od=undef, h=1, center=false)`
 
 Same but bigger:

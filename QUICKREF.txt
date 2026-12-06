@@ -1,0 +1,116 @@
+#### use <ds/bezier.scad>
+
+bezier_curve(p0, p1, p2, p3, $fn=50)
+
+
+#### use <ds/components.scad>
+
+bnc_connector_hole(h=4, center=false, flip=false)
+
+
+#### use <ds/countersunk_bolt.scad>
+
+countersunk_bolt(d, h, head_d, angle=90, up=false, recess=0, cheat=0.1)
+countersunk_m3(h, clearance=0.15, angle=90, up=false, recess=0)
+countersunk_m5(h, clearance=0.15, angle=90, up=false, recess=0)
+countersunk_m2p5(h, clearance=0.15, angle=90, up=false, recess=0)
+
+
+#### use <ds/display.scad>
+
+LED panel meter stuffs
+
+
+#### use <ds/euclid.scad>
+
+icosahedron(edge_length=undef, diameter=undef, up="edge")
+
+
+#### use <ds/filletpost.scad>
+
+filletpost(r=undef, h, d=undef, radius=undef, rx=undef, rz=undef, aggression=0.5)
+roundpost(r=undef, h, d=undef, radius=undef, rr=undef, rh=undef, aggression=0.5)
+chamferpost(r=undef, h, d=undef, radius=undef, rr=undef, rh=undef, aggression=0.5)
+
+
+#### use <ds/fonts/>
+
+7-segment fonts
+
+
+#### use <ds/hexgrid.scad>
+
+hexgrid(box, d, t, type="fixed")
+    box: 3D list
+    d: diameter of holes, flat-to-flat
+    t: hole wall thickness
+    type: one of "fixed", "min", "max"
+        fixed: preserve hole size, (wall thickness is at least t)
+        min: hole is no smaller than d, wall thickness is t
+        max: hole is no bigger than d, wall thickness is t
+
+
+#### use <ds/knurl.scad>
+
+simple_knurl(d=undef, od=undef, h=1, end_smooth_height=2, center=false)
+simple_knurl_aggro(d=undef, od=undef, h=1, end_smooth_height=2, center=false)
+
+
+
+#### use <ds/roundcube.scad>
+
+roundcube(dims, r, edges="all", center=false)
+	top
+	upper
+	lower
+	bottom
+	origin
+	full, all
+	yminus
+	rightleft
+	frontback
+	frontsides
+	sides
+
+
+#### include <ds/sum.scad>
+
+sum(vector) -> int
+cumsum(vector) -> same length vector
+
+
+#### use <ds/switches.scad>
+
+rotary_switch
+
+
+#### use <ds/threads.scad>
+
+tap(designator, h, tol=0.20, center=false, blind=false, down=false, higbee_arc=20, table=THREAD_TABLE, fn=undef)
+
+designator e.g.: "UNC-5/16", "UNC-#10", "M3"
+
+
+#### include <ds/util.scad>
+
+INCH
+function flat_to_flat(d, N=6)
+function lerp(start, end, bias)
+function kv_lookup(k, table)
+
+
+#### use <ds/vector.scad>
+
+Vector rail things
+
+
+#### scadmake.sh
+
+```
+TARGETS = "left right main";
+target = "main";
+// EXPORTING = 0;
+```
+
+Define a `TARGETS` variable that has a list of build target names. The `target` variable will be set to each name, `EXPORTING` will be set to 1, and the fill will be export as `basename_target.stl`
+

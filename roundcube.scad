@@ -1,18 +1,19 @@
 /* Fancy rounded cube library
 
-It's not fast, but I think it's good.
+It's not super fast, but I think it's good.
 
 Author: duckythescientist
 
 Usage:
-    build_corners(dims, r, edges)
+    roundcube(dims, r, edges="all", center=false)
 
     dims should be scalar or a 3d list [x, y, z] for cube dimensions
     r is the radius of curvature for the fillet
     edges is the specifier for which edges should be rounded
         it can be a named type
-        or it can be a 12-list of bools counting counter clockwise from
-        the origin: top face then vertical edges then bottom face
+        or it can be a 12-string like "000011110000"
+        or it can be a 12-list of bools
+    Ordering goes counter clockwise from the origin: top face then vertical edges then bottom face
 
 */
 
@@ -216,9 +217,22 @@ module build_corners(dims, r, edges) {
 
     // echo(edges=edges);
     // echo(blah=cube_types[search([edges], cube_types)[0]][1]);
-    _edges = is_string(edges) ?
-        cube_types[search([edges], cube_types)[0]][1] :
-        edges;
+
+    _edges_from_bin_string = is_string(edges) ?
+        [for (c = edges) if (c == "0" || c == "1") (c == "0" ? 0 : 1)] :
+        [];
+    // echo(_edges_from_bin_string=_edges_from_bin_string);
+
+    _edges = len(_edges_from_bin_string) == 12 ?
+        _edges_from_bin_string :
+        (
+            is_string(edges) ?
+                cube_types[search([edges], cube_types)[0]][1] :
+                edges
+        );
+    // echo(_edges=_edges);
+    
+    assert(!is_undef(_edges), "Unknown edges type");
 
     a = _edges[0];
     b = _edges[1];
@@ -276,7 +290,7 @@ module roundcube(dims, r, edges="all", center=false) {
 
 }
 
-
+// roundcube([30, 20, 10], 2, edges="101000000101", $fn=32);
 
 
 // corner_0();

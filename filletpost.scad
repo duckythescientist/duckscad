@@ -45,5 +45,17 @@ module roundpost(r=undef, h, d=undef, radius=undef, rr=undef, rh=undef, aggressi
     ));
 }
 
+module chamferpost(r=undef, h, d=undef, radius=undef, rr=undef, rh=undef, aggression=0.5) {
+    r = is_undef(r) ? d/2 : r;
+    rr = is_undef(rr) ? radius : rr;
+    rh = is_undef(rh) ? radius : rh;
+    shorter_h = h - rh;
+    union() {
+        cylinder(r=r, h=shorter_h);
+        translate([0, 0, shorter_h])
+            cylinder(r1=r, r2=r-rr, h=rh);
+    }
+}
+
 
 roundpost(r=5, h=15, rr=1, rh=2, aggression=0.5, $fn=100);

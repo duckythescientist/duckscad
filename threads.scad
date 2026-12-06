@@ -37,7 +37,7 @@ module tap(designator, h, tol=0.20, center=false, blind=false, down=false, higbe
 	center_or_through = center || !blind;
 	_h = h + (center_or_through ? P : P/2);
 	turns = h / P - (center_or_through ? 0 : 0.5);
-	mirror([0, 0, down ? 1 : 0])
+	mirror([0, 0, down ? 1 : 0]) mirror([0, down ? 1 : 0, 0])
 		translate([0, 0, center ? -h/2 : 0])
 			difference() {
 				translate([0, 0, -P/2]) {
@@ -53,4 +53,6 @@ module tap(designator, h, tol=0.20, center=false, blind=false, down=false, higbe
 				);
 			}
 }
+
+function thread_od_from_designator(designator, tol=0.2, table=THREAD_TABLE) = table[search([str(designator, "-ext")], table, num_returns_per_match=1, index_col_num=0)[0]][1][2] + tol;
 

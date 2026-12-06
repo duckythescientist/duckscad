@@ -1,11 +1,10 @@
 use <knurled_v2.scad>;
 
 
-module _simple_knurl(d=undef, od=undef, h=1, center=false) {
+module _simple_knurl(d=undef, od=undef, h=1, end_smooth_height=2, center=false) {
 	knurl_width = 2;
 	knurl_height = 3;
 	knurl_depth = 0.6;
-	end_smooth_height = 2;
 	truncate_percent = 20;
 	tr = center ? -h/2 : 0;
 	knurl_param_d = is_undef(d)
@@ -26,11 +25,10 @@ module _simple_knurl(d=undef, od=undef, h=1, center=false) {
 }
 
 
-module _simple_knurl_aggro(d=undef, od=undef, h=1, center=false) {
+module _simple_knurl_aggro(d=undef, od=undef, h=1, end_smooth_height=2, center=false) {
 	knurl_width = 3;
 	knurl_height = 4;
 	knurl_depth = 1.2;
-	end_smooth_height = 2;
 	truncate_percent = 20;
 	tr = center ? -h/2 : 0;
 	knurl_param_d = is_undef(d)
@@ -50,7 +48,7 @@ module _simple_knurl_aggro(d=undef, od=undef, h=1, center=false) {
 		);
 }
 
-module simple_knurl(d=undef, od=undef, h=1, center=false) {
+module simple_knurl(d=undef, od=undef, h=1, end_smooth_height=2, center=false) {
 	if ($preview) {
 		simple_d = is_undef(d) ? od : d;
 		cylinder(d=simple_d, h=h, center=center);
@@ -60,7 +58,7 @@ module simple_knurl(d=undef, od=undef, h=1, center=false) {
 	}
 }
 
-module simple_knurl_aggro(d=undef, od=undef, h=1, center=false) {
+module simple_knurl_aggro(d=undef, od=undef, h=1, end_smooth_height=2, center=false) {
 	if ($preview) {
 		simple_d = is_undef(d) ? od : d;
 		cylinder(d=simple_d, h=h, center=center);
